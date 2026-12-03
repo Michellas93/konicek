@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatAge, formatDistance, formatNumber } from './format'
+import { formatAge, formatDistance, formatMatchCount, formatNumber } from './format'
 
 const nbsp = ' '
 
@@ -34,5 +34,17 @@ describe('formatAge', () => {
     [3200, `3${nbsp}200 let`],
   ])('%i → %s', (age, expected) => {
     expect(formatAge(age)).toBe(expected)
+  })
+})
+
+describe('formatMatchCount', () => {
+  it.each([
+    [0, '0 shod'],
+    [1, '1 shodu'],
+    [3, '3 shody'],
+    [5, '5 shod'],
+    [12, '12 shod'],
+  ])('%i → %s', (count, expected) => {
+    expect(formatMatchCount(count)).toBe(expected)
   })
 })

@@ -1,24 +1,46 @@
-import { useState } from 'react'
-import { DecisionButtons } from './components/DecisionButtons'
+import { MotionConfig } from 'motion/react'
+import { useEffect, useState } from 'react'
 import { Header } from './components/Header'
-import { HorseCard } from './components/HorseCard'
-import { horses } from './data/horses'
+import { MatchDialog } from './components/MatchDialog'
+import { OutOfHorses } from './components/OutOfHorses'
+import { SwipeDeck } from './components/SwipeDeck'
+import { horses, type Horse } from './data/horses'
+import { browserStorage, loadSwipeState, saveSwipeState } from './lib/storage'
+import { decide, remainingHorses, restart, type Decision } from './lib/swipe'
+
+const knownIds = new Set(horses.map((horse) => horse.id))
 
 export function App() {
-  // Dočasně jen listujeme koně dokola; skutečné rozhodování a shody přijdou v kroku 3.
-  const [index, setIndex] = useState(0)
-  const horse = horses[index % horses.length]
-  const showNext = () => setIndex((current) => current + 1)
+  const [swipe, setSwipe] = useState(() => loadSwipeState(browserStorage(), knownIds))
+  const [matchHorse, setMatchHorse] = useState<Horse | null>(null)
+  const remaining = remainingHorses(horses, swipe)
+
+  useEffect(() => saveSwipeState(browserStorage(), swipe), [swipe])
+
+  const handleDecide = (horse: Horse, decision: Decision) => {
+    const result = decide(swipe, horse, decision)
+    setSwipe(result.state)
+    if (result.isMatch) setMatchHorse(horse)
+  }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center">
-      <div className="mx-auto flex h-dvh max-h-[56rem] min-h-[34rem] w-full max-w-md flex-col gap-4 px-4 pt-4 pb-6 short:gap-3 short:pt-3 short:pb-4">
-        <Header matchCount={0} />
-        <main className="min-h-0 flex-1">
-          <HorseCard key={horse.id} horse={horse} />
-        </main>
-        <DecisionButtons horseName={horse.name} onNope={showNext} onLike={showNext} />
+    <MotionConfig reducedMotion="user">
+      <div className="flex min-h-dvh items-center justify-center">
+        <div className="mx-auto flex h-dvh max-h-[56rem] min-h-[34rem] w-full max-w-md flex-col gap-4 px-4 pt-4 pb-6 short:gap-3 short:pt-3 short:pb-4">
+          <Header matchCount={swipe.matches.length} />
+          <main className="min-h-0 flex-1">
+            {remaining.length > 0 ? (
+              <SwipeDeck horses={remaining} onDecide={handleDecide} />
+            ) : (
+              <OutOfHorses
+                matchCount={swipe.matches.length}
+                onRestart={() => setSwipe(restart(swipe))}
+              />
+            )}
+          </main>
+        </div>
       </div>
-    </div>
+      <MatchDialog horse={matchHorse} onClose={() => setMatchHorse(null)} />
+    </MotionConfig>
   )
 }

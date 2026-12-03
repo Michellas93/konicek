@@ -18,3 +18,9 @@ export function yearsWord(age: number): string {
 export function formatAge(age: number): string {
   return `${formatNumber(age)} ${yearsWord(age)}`
 }
+
+export function formatMatchCount(count: number): string {
+  if (count === 1) return '1 shodu'
+  if (count >= 2 && count <= 4) return `${count} shody`
+  return `${formatNumber(count)} shod`
+}
