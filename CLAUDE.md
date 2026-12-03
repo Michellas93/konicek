@@ -20,7 +20,15 @@ React 19 + TypeScript + Vite, Tailwind CSS v4 (přes `@tailwindcss/vite`, bez `t
 
 - `podklady/kone.json`: seznam koní (`id`, `name`, `age`, `breed`, `distanceKm`, `likesYou`, `bio`, `interests`, `photo`).
 - `podklady/kone/*.svg`: obrázky; `photo` je cesta relativní k `podklady/`.
-- Obsah `podklady/` needitovat ručně a neformátovat (je v `.prettierignore`). Nové koně přidávat do JSONu i se SVG.
+- `src/data/horses.ts` data načítá a k `photo` doplní `photoUrl` (přes `import.meta.glob`). `horses.test.ts` hlídá jejich správnost.
+- Obsah `podklady/` neformátovat (je v `.prettierignore`). Nové koně přidávat skillem `novy-kun` (`.claude/skills/novy-kun`).
+
+## Vzhled a struktura
+
+- Design tokeny jsou v `src/index.css` v `@theme`: barvy `cream`, `hay`, `sun`, `carrot`, `cherry`, `ink`, `ink-soft`, fonty `font-display` (Fredoka) a `font-body` (Nunito) z Google Fonts, `rounded-card`, `shadow-toy`, `shadow-toy-lg`. Používej je místo vlastních hodnot.
+- Hračkový styl: silné obrysy `border-[3px] border-ink`, tvrdý stín `shadow-toy`, kulaté tvary.
+- Varianta `short:` (výška ≤ 640 px) zmenšuje rozložení na malých telefonech; karta se musí vejít na 320×568.
+- Komponenty v `src/components/`, čisté funkce v `src/lib/` (s testy `*.test.ts` vedle).
 
 ## Pravidla
 
