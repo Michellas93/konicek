@@ -39,3 +39,8 @@ export function matchedHorses<T extends { id: string }>(horses: T[], state: Swip
 export function restart(state: SwipeState): SwipeState {
   return { decisions: {}, matches: state.matches }
 }
+
+/** Kolik prázdných kroužků „na další lásku“ ukázat v seznamu shod: jen když ještě zbývají koně. */
+export function upcomingSlots(remainingCount: number, max = 2): number {
+  return Math.max(0, Math.min(max, remainingCount))
+}

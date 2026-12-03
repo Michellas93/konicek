@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { decide, initialSwipeState, matchedHorses, remainingHorses, restart } from './swipe'
+import {
+  decide,
+  initialSwipeState,
+  matchedHorses,
+  remainingHorses,
+  restart,
+  upcomingSlots,
+} from './swipe'
 
 const bara = { id: 'bara', likesYou: true }
 const pepik = { id: 'pepik', likesYou: false }
@@ -69,5 +76,21 @@ describe('restart', () => {
     const { state, isMatch } = decide(afterRestart, bara, 'like')
     expect(isMatch).toBe(true)
     expect(state.matches).toEqual(['bara'])
+  })
+})
+
+describe('upcomingSlots', () => {
+  it('ukáže nejvýš dva prázdné kroužky', () => {
+    expect(upcomingSlots(10)).toBe(2)
+    expect(upcomingSlots(2)).toBe(2)
+  })
+
+  it('neslibuje víc kroužků, než kolik zbývá koní', () => {
+    expect(upcomingSlots(1)).toBe(1)
+    expect(upcomingSlots(0)).toBe(0)
+  })
+
+  it('záporný počet bere jako nulu', () => {
+    expect(upcomingSlots(-3)).toBe(0)
   })
 })
