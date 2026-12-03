@@ -49,19 +49,17 @@ export function MatchDialog({ horse, onClose }: MatchDialogProps) {
             <h2 id="match-title" className="font-display text-4xl font-bold">
               Je to shoda! <span aria-hidden="true">💘</span>
             </h2>
-            <div className="flex items-center gap-3" aria-hidden="true">
+            <div className="flex items-center" aria-hidden="true">
               <span className="grid size-28 place-items-center rounded-pill border-[3px] border-ink bg-sun font-display text-3xl font-bold">
                 TY
               </span>
               <img
                 src={shownHorse.photoUrl}
                 alt=""
-                className="size-28 rounded-pill border-[3px] border-ink bg-hay object-cover object-[50%_40%]"
+                className="-ml-4 size-28 rounded-pill border-[3px] border-ink bg-hay object-cover object-[50%_40%]"
               />
             </div>
-            <p className="text-lg text-balance">
-              Ty a {shownHorse.name} se máte rádi. Kopyto na srdce!
-            </p>
+            <p className="text-lg">Ty a {shownHorse.name} se máte rádi. Kopyto na srdce!</p>
             <div className="flex w-full flex-col items-center gap-3">
               <button type="button" className={primaryButton} onClick={() => setChatOpen(true)}>
                 Napsat zprávu

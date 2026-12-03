@@ -50,7 +50,7 @@ export function SwipeDeck({ horses, onDecide }: SwipeDeckProps) {
   })
 
   return (
-    <div className="flex h-full flex-col gap-9 short:gap-3">
+    <div className="flex h-full flex-col gap-4 short:gap-3">
       <div className="relative min-h-0 flex-1">
         <AnimatePresence custom={exitDirection}>
           {[next, top]
