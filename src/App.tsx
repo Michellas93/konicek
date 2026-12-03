@@ -26,7 +26,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-dvh items-center justify-center">
-        <div className="mx-auto flex h-dvh max-h-[56rem] min-h-[34rem] w-full max-w-md flex-col gap-4 px-4 pt-4 pb-6 short:gap-3 short:pt-3 short:pb-4">
+        <div className="mx-auto flex h-dvh max-h-[56rem] min-h-[34rem] w-full max-w-md flex-col wide:min-h-80 wide:max-w-3xl gap-4 px-4 pt-4 pb-6 short:gap-3 short:pt-3 short:pb-4">
           <Header matchCount={swipe.matches.length} />
           <main className="min-h-0 flex-1">
             {remaining.length > 0 ? (

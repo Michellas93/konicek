@@ -20,7 +20,7 @@ React 19 + TypeScript + Vite, Tailwind CSS v4, `motion` (animace, tahání karet
 - Texty v UI česky a s humorem (koňské hříčky vítány), kód anglicky.
 - Barvy, fonty a zaoblení jen z design tokenů v `src/index.css` (`@theme`). Výchozí paleta Tailwindu je vypnutá; nový odstín = nový token.
 - Vzhled sytě a hravě (oranžová, červená, žlutá, silné obrysy, tvrdé stíny). Žádný fialový gradient.
-- Mobile first; karta se musí vejít i na 320×568 (varianta `short:` pro nízké obrazovky).
+- Mobile first; karta se musí vejít i na 320×568 (varianta `short:` pro nízké obrazovky). Ve širokém nízkém okně (`wide:`) je karta na šířku, ať je kůň celý a na výšku.
 - Přístupnost: ovládání klávesnicí, popisky pro čtečky, respektovat `prefers-reduced-motion`.
 - Nové koně přidávej skillem `novy-kun`; obsah `podklady/` neformátuj.
 - „Napsat zprávu“ v okně shody otevírá falešný chat (kůň odpovídá „Íhaha!“ hláškami).

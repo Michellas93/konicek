@@ -3,6 +3,9 @@
 /* Nízké obrazovky (malé telefony, telefon na šířku): kompaktnější rozložení. */
 @custom-variant short (@media (max-height: 640px));
 
+/* Široké a nízké okno (počítač, telefon na šířku): karta na šířku, ať je kůň celý. */
+@custom-variant wide (@media (min-width: 32rem) and (min-aspect-ratio: 4/5));
+
 /* Design tokeny Koníčka: sytě a hravě, jako hračka. Žádný fialový gradient. */
 @theme {
   /* Výchozí paleta, fonty a zaoblení Tailwindu jsou vypnuté: používej jen tyhle tokeny. */
