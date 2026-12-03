@@ -30,3 +30,9 @@ React 19 + TypeScript + Vite, Tailwind CSS v4, `motion` (animace, tahání karet
 - Stavíme krok po kroku podle workshopu (`krok-1` až `krok-6`, viz README); po každém kroku zastav a ukaž výsledek.
 - Než řekneš „hotovo“, musí projít `npm run build` a `npm test`.
 - Commity malé, zprávy česky v rozkazovacím způsobu („Přidej kartu koně“).
+
+## Nasazení
+
+- Push do `main` na remote `github` (`Michellas93/konicek`) spustí `.github/workflows/deploy.yml`: lint, testy, build a GitHub Pages → https://michellas93.github.io/konicek/. Do `origin` (repo workshopu) nepushuj.
+- `base: './'` ve `vite.config.ts` drží cesty relativní; soubory importuj přes Vite (jako obrázky v `src/data/horses.ts`), ne absolutní cestou `/…`.
+- Ověření v běžící appce popisuje skill `verify` (`.claude/launch.json`: `konicek` = dev, `konicek-prod` = build).
