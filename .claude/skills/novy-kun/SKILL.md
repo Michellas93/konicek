@@ -1,14 +1,14 @@
 ---
 name: novy-kun
-description: Přidá do Koníčka nového koně, tedy záznam v podklady/kone.json a SVG portrét v podklady/kone/ ve stejném stylu jako ostatní. Použij, když uživatelka chce přidat, vymyslet nebo doplnit koně, poníka či jiného „koně“ do seznamky.
+description: Přidá do Koníčka nového koně podle popisu uživatelky. Vymyslí profil (česky, vtipné bio do 90 znaků, 3 zájmy) do podklady/kone.json a nakreslí SVG portrét do podklady/kone/ ve stejném stylu jako ostatní. Použij, když uživatelka chce přidat, vymyslet nebo doplnit koně, poníka či jiného „koně“ do seznamky.
 ---
 
 # Nový kůň do Koníčka
 
-## 1. Zjisti údaje
+## 1. Vymysli profil podle popisu
 
-Co uživatelka nezadala, vymysli sám v duchu ostatních koní (vtipně, česky, koňské hříčky).
-Když se potřebuješ zeptat, polož **nejvýš 5 otázek najednou**. Typicky stačí: jméno, plemeno nebo typ, povaha nebo vtip do bia, jestli má `likesYou` být `true`.
+Vyjdi z toho, co uživatelka o koni napsala (třeba „línej poník, co miluje Netflix“), a všechno ostatní domysli sám v duchu ostatních koní: česky, vtipně, s koňskými hříčkami. Na nic se neptej, když popis stačí.
+Jen když popis chybí úplně, zeptej se, **nejvýš 5 otázek najednou** (jméno, typ koně, povaha, jestli tě má rád).
 
 ## 2. Přidej záznam do `podklady/kone.json`
 
@@ -22,7 +22,7 @@ Přidej objekt na konec pole, se stejným formátováním jako ostatní (2 mezer
 | `breed`      | plemeno česky                                                        |
 | `distanceKm` | číslo > 0, pod 1 se zobrazí v metrech                                |
 | `likesYou`   | `true` = při ♥ vznikne shoda                                         |
-| `bio`        | 1–2 krátké věty, max ~110 znaků, ať se karta vejde na malý telefon   |
+| `bio`        | vtipné, 1–2 krátké věty, **nejvýš 90 znaků** (hlídá to test)         |
 | `interests`  | přesně 3 krátké štítky, malými písmeny                               |
 | `photo`      | vždy `kone/<id>.svg`                                                 |
 
@@ -42,7 +42,7 @@ Jen čisté SVG: žádné obrázky, fonty, skripty ani externí odkazy.
 
 ## 4. Ověř
 
-1. `npm test`: datové testy hlídají unikátní `id`, vyplněné údaje a existenci obrázku `kone/<id>.svg`.
+1. `npm test`: datové testy hlídají unikátní `id`, vyplněné údaje, bio do 90 znaků, přesně 3 zájmy a existenci obrázku `kone/<id>.svg`.
 2. `npm run build`.
-3. V náhledu (`.claude/launch.json`, konfigurace `konicek`) proklikej kartu nového koně na mobilu (375×812) i na malém telefonu (320×568). Bio a štítky se nesmí uříznout a obrázek musí sedět.
+3. V náhledu (`.claude/launch.json`, konfigurace `konicek`) proklikej kartu nového koně na mobilu (375×812), na malém telefonu (320×568) a na počítači (1280×650, karta na šířku). Bio a štítky se nesmí uříznout a celá hlava koně musí být vidět.
 4. Commit s popisem typu `Přidej koně <Jméno>`.

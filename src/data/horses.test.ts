@@ -18,7 +18,8 @@ describe('data koní', () => {
     expect(horse.age).toBeGreaterThan(0)
     expect(horse.distanceKm).toBeGreaterThan(0)
     expect(typeof horse.likesYou).toBe('boolean')
-    expect(horse.interests.length).toBeGreaterThan(0)
+    expect(horse.interests).toHaveLength(3)
+    expect([...horse.bio].length).toBeLessThanOrEqual(90)
   })
 
   it.each(horses.map((horse) => [horse.id, horse] as const))(
