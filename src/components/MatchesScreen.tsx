@@ -72,7 +72,11 @@ export function MatchesScreen({ matches, upcomingCount, onBack }: MatchesScreenP
               </li>
             ))}
             {Array.from({ length: upcomingCount }, (_, index) => (
-              <li key={`upcoming-${index}`} aria-hidden="true" className="flex justify-center">
+              <li
+                key={`upcoming-${index}`}
+                aria-hidden="true"
+                className="flex items-start justify-center"
+              >
                 <span className={`${circle} border-dashed border-ink-soft`} />
               </li>
             ))}
