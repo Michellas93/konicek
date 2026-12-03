@@ -1,4 +1,5 @@
-// PostToolUse hook: po úpravě souboru ho naformátuje Prettierem.
+// PostToolUse hook: po úpravě souboru (Edit/Write) ho naformátuje Prettierem.
+// Jen Node, žádné jq ani shellové skripty, takže běží na macOS, Linuxu i Windows.
 import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
@@ -12,17 +13,20 @@ try {
 
   const absolute = path.resolve(projectDir, filePath)
   const relative = path.relative(projectDir, absolute)
-  if (relative.startsWith('..') || path.isAbsolute(relative) || !existsSync(absolute))
-    process.exit(0)
+  const outsideProject =
+    relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)
+  if (outsideProject || !existsSync(absolute)) process.exit(0)
 
-  const prettier = path.join(projectDir, 'node_modules', '.bin', 'prettier')
-  if (!existsSync(prettier)) process.exit(0)
+  // Prettier spouštíme přes Node, ne přes node_modules/.bin (na Windows je to .cmd skript).
+  const prettierCli = path.join(projectDir, 'node_modules', 'prettier', 'bin', 'prettier.cjs')
+  if (!existsSync(prettierCli)) process.exit(0)
 
-  execFileSync(prettier, ['--write', '--ignore-unknown', '--log-level', 'warn', absolute], {
-    cwd: projectDir,
-    stdio: ['ignore', 'ignore', 'inherit'],
-  })
+  execFileSync(
+    process.execPath,
+    [prettierCli, '--write', '--ignore-unknown', '--log-level', 'warn', absolute],
+    { cwd: projectDir, stdio: ['ignore', 'ignore', 'inherit'] },
+  )
 } catch {
-  // Formátování nesmí nikdy zablokovat práci.
+  // Formátování nesmí nikdy zablokovat práci (např. soubor se syntaktickou chybou).
 }
 process.exit(0)
