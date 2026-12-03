@@ -16,7 +16,7 @@ export function Header({ matchCount, onShowMatches, matchesButtonRef }: HeaderPr
         type="button"
         ref={matchesButtonRef}
         onClick={onShowMatches}
-        className="inline-flex items-center gap-1.5 rounded-pill border-[3px] border-ink bg-white px-3.5 py-1.5 font-display text-base font-semibold shadow-toy motion-safe:transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-pill border-[3px] border-ink bg-white px-3.5 py-1.5 font-display text-base font-semibold shadow-toy motion-safe:transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none"
       >
         <span aria-hidden="true">💘</span>
         Shody <span className="tabular-nums">({matchCount})</span>

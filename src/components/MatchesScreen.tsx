@@ -8,7 +8,7 @@ type MatchesScreenProps = {
   onBack: () => void
 }
 
-const circle = 'aspect-square w-full max-w-28 rounded-pill border-[3px]'
+const circle = 'aspect-square w-full max-w-28 short:max-w-20 rounded-pill border-[3px]'
 
 export function MatchesScreen({ matches, upcomingCount, onBack }: MatchesScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null)
@@ -29,18 +29,18 @@ export function MatchesScreen({ matches, upcomingCount, onBack }: MatchesScreenP
       <button
         type="button"
         onClick={onBack}
-        className="self-start rounded-pill px-1 py-1 font-display text-lg font-semibold"
+        className="-ml-2 min-h-11 self-start rounded-pill px-2 py-1 font-display text-lg font-semibold"
       >
         <span aria-hidden="true">← </span>Zpět<span className="sr-only"> ke swipování</span>
       </button>
-      <h2
+      <h1
         id="matches-title"
         ref={heading}
         tabIndex={-1}
         className="font-display text-4xl font-bold outline-none short:text-3xl"
       >
         Tvoje shody
-      </h2>
+      </h1>
 
       {matches.length === 0 ? (
         <p className="rounded-card border-[3px] border-dashed border-ink bg-white px-5 py-6 text-lg leading-snug font-semibold">
@@ -53,10 +53,10 @@ export function MatchesScreen({ matches, upcomingCount, onBack }: MatchesScreenP
           </span>
         </p>
       ) : (
-        <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 pt-1 pb-2">
+        <div className="relative -mx-1 min-h-0 flex-1 overflow-y-auto px-1 pt-1 pb-2 short:pb-1">
           <ul
             aria-label={`Shody: ${matches.length}`}
-            className="grid grid-cols-3 gap-x-4 gap-y-5 wide:grid-cols-5"
+            className="grid grid-cols-3 gap-x-4 gap-y-5 short:gap-y-3 wide:grid-cols-5"
           >
             {matches.map((horse) => (
               <li key={horse.id} className="flex flex-col items-center gap-2 text-center">

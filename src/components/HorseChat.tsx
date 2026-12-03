@@ -49,7 +49,7 @@ export function HorseChat({ horse, onClose }: HorseChatProps) {
 
   return (
     <div className="flex max-h-[min(36rem,85dvh)] flex-col">
-      <div className="flex items-center gap-3 border-b-[3px] border-ink px-4 py-3">
+      <div className="flex items-center gap-3 border-b-[3px] border-ink px-4 py-3 short:py-2">
         <img
           src={horse.photoUrl}
           alt=""
@@ -61,7 +61,7 @@ export function HorseChat({ horse, onClose }: HorseChatProps) {
         <button
           type="button"
           onClick={onClose}
-          className="rounded-pill border-2 border-ink bg-white px-3 py-1 font-bold"
+          className="min-h-11 rounded-pill border-2 border-ink bg-white px-4 py-1 font-bold"
         >
           Zavřít
         </button>
@@ -71,7 +71,7 @@ export function HorseChat({ horse, onClose }: HorseChatProps) {
         ref={logRef}
         role="log"
         aria-label={`Chat s koněm ${horse.name}`}
-        className="flex min-h-56 flex-1 flex-col gap-2 overflow-y-auto px-4 py-4"
+        className="flex min-h-56 flex-1 flex-col short:min-h-16 gap-2 overflow-y-auto px-4 py-4"
       >
         {messages.map((message) => (
           <li

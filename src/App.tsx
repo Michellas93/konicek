@@ -35,6 +35,11 @@ export function App() {
 
   useEffect(() => saveSwipeState(browserStorage(), swipe), [swipe])
 
+  // Čtečka při přepnutí obrazovky přečte i nový titulek stránky.
+  useEffect(() => {
+    document.title = view === 'matches' ? 'Tvoje shody · Koníček 🐴' : 'Koníček 🐴'
+  }, [view])
+
   // Tlačítka zmizela s posledním koněm, fokus by spadl na <body>. Při shodě počkáme na zavření okna.
   useEffect(() => {
     if (hasActed && isOutOfHorses && !matchHorse) outOfHorsesHeading.current?.focus()

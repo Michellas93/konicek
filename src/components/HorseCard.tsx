@@ -20,7 +20,7 @@ export function HorseCard({ horse }: HorseCardProps) {
           className="absolute inset-0 size-full object-cover object-[50%_60%] select-none"
         />
       </div>
-      <div className="space-y-2.5 border-t-[3px] border-dashed border-ink px-5 pt-4 pb-5 short:space-y-2 short:px-4 short:pt-3 short:pb-4 wide:flex wide:min-w-0 wide:flex-1 wide:flex-col wide:justify-center wide:overflow-y-auto wide:border-t-0 wide:border-l-[3px]">
+      <div className="space-y-2.5 border-t-[3px] border-dashed border-ink px-5 pt-4 pb-5 short:space-y-2 short:px-4 short:pt-3 short:pb-4 wide:relative wide:flex wide:min-w-0 wide:flex-1 wide:flex-col wide:justify-center wide:overflow-y-auto wide:border-t-0 wide:border-l-[3px]">
         <h2 className="font-display text-4xl leading-none font-bold short:text-3xl">
           {horse.name}, <span className="text-carrot">{formatNumber(horse.age)}</span>
           <span className="sr-only"> {yearsWord(horse.age)}</span>

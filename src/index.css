@@ -51,6 +51,12 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  /* Bez zpoždění a přiblížení při dvojitém klepnutí na ovládací prvky. */
+  button,
+  input {
+    touch-action: manipulation;
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-carrot);
     outline-offset: 3px;
