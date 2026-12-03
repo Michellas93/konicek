@@ -52,6 +52,11 @@ describe('remainingHorses', () => {
     const { state } = decide(initialSwipeState, bara, 'nope')
     expect(remainingHorses(herd, state)).toEqual([pepik])
   })
+
+  it('vynechá koně ve shodě, i když o nich rozhodnutí chybí', () => {
+    const state = { decisions: {}, matches: ['bara'] }
+    expect(remainingHorses(herd, state)).toEqual([pepik])
+  })
 })
 
 describe('matchedHorses', () => {
@@ -63,18 +68,18 @@ describe('matchedHorses', () => {
 })
 
 describe('restart', () => {
-  it('zapomene rozhodnutí, ale shody nechá', () => {
+  it('zapomene rozhodnutí, ale shody nechá a koně ve shodě znovu nenabídne', () => {
     const { state } = decide(decide(initialSwipeState, bara, 'like').state, pepik, 'nope')
     const fresh = restart(state)
     expect(fresh.decisions).toEqual({})
     expect(fresh.matches).toEqual(['bara'])
-    expect(remainingHorses(herd, fresh)).toEqual(herd)
+    expect(remainingHorses(herd, fresh)).toEqual([pepik])
   })
 
-  it('opakovaný ♥ po restartu shodu nezdvojí', () => {
+  it('♥ koni, se kterým už shodu máš, se neslaví znovu ani nezdvojí', () => {
     const afterRestart = restart(decide(initialSwipeState, bara, 'like').state)
     const { state, isMatch } = decide(afterRestart, bara, 'like')
-    expect(isMatch).toBe(true)
+    expect(isMatch).toBe(false)
     expect(state.matches).toEqual(['bara'])
   })
 })

@@ -16,19 +16,20 @@ export function decide(
 ): { state: SwipeState; isMatch: boolean } {
   if (state.decisions[horse.id]) return { state, isMatch: false }
 
-  const isMatch = decision === 'like' && horse.likesYou
+  // Shoda, kterou už máš, se znovu neslaví.
+  const isMatch = decision === 'like' && horse.likesYou && !state.matches.includes(horse.id)
   return {
     isMatch,
     state: {
       decisions: { ...state.decisions, [horse.id]: decision },
-      matches:
-        isMatch && !state.matches.includes(horse.id) ? [...state.matches, horse.id] : state.matches,
+      matches: isMatch ? [...state.matches, horse.id] : state.matches,
     },
   }
 }
 
+/** Koně, o kterých ještě není rozhodnuto. Se shodami už se znovu neseznamuješ ani po restartu. */
 export function remainingHorses<T extends { id: string }>(horses: T[], state: SwipeState): T[] {
-  return horses.filter((horse) => !state.decisions[horse.id])
+  return horses.filter((horse) => !state.decisions[horse.id] && !state.matches.includes(horse.id))
 }
 
 export function matchedHorses<T extends { id: string }>(horses: T[], state: SwipeState): T[] {
