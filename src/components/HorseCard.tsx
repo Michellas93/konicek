@@ -9,7 +9,8 @@ export function HorseCard({ horse }: HorseCardProps) {
   return (
     <article
       aria-label={`${horse.name}, ${formatAge(horse.age)}`}
-      className="flex h-full flex-col overflow-hidden rounded-card border-[3px] border-ink bg-white shadow-toy-lg wide:flex-row wide:[container-type:size]"
+      tabIndex={-1}
+      className="flex h-full flex-col overflow-hidden rounded-card border-[3px] border-ink bg-white shadow-toy-lg outline-none wide:flex-row wide:[container-type:size]"
     >
       <div className="relative min-h-32 flex-1 bg-hay wide:min-h-0 wide:w-[min(55cqw,72cqh)] wide:flex-none">
         <img

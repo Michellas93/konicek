@@ -1,11 +1,13 @@
+import type { Ref } from 'react'
 import { formatMatchCount } from '../lib/format'
 
 type OutOfHorsesProps = {
   matchCount: number
   onRestart: () => void
+  headingRef?: Ref<HTMLHeadingElement>
 }
 
-export function OutOfHorses({ matchCount, onRestart }: OutOfHorsesProps) {
+export function OutOfHorses({ matchCount, onRestart, headingRef }: OutOfHorsesProps) {
   return (
     <section
       aria-labelledby="out-of-horses-title"
@@ -14,7 +16,12 @@ export function OutOfHorses({ matchCount, onRestart }: OutOfHorsesProps) {
       <p className="text-7xl" aria-hidden="true">
         🐴💨
       </p>
-      <h2 id="out-of-horses-title" className="font-display text-4xl font-bold">
+      <h2
+        id="out-of-horses-title"
+        ref={headingRef}
+        tabIndex={-1}
+        className="font-display text-4xl font-bold outline-none"
+      >
         Došli koně!
       </h2>
       <p className="text-lg leading-snug">
