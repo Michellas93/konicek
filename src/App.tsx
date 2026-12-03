@@ -4,7 +4,7 @@ import { Header } from './components/Header'
 import { HorseCard } from './components/HorseCard'
 import { horses } from './data/horses'
 
-export default function App() {
+export function App() {
   // Dočasně jen listujeme koně dokola; skutečné rozhodování a shody přijdou v kroku 3.
   const [index, setIndex] = useState(0)
   const horse = horses[index % horses.length]

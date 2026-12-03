@@ -5,7 +5,7 @@ type DecisionButtonsProps = {
 }
 
 const baseButton =
-  'grid size-18 short:size-15 place-items-center rounded-full border-[3px] border-ink shadow-toy-lg motion-safe:transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none'
+  'grid size-18 short:size-15 place-items-center rounded-pill border-[3px] border-ink shadow-toy-lg motion-safe:transition-transform active:translate-x-1 active:translate-y-1 active:shadow-none'
 
 export function DecisionButtons({ horseName, onNope, onLike }: DecisionButtonsProps) {
   return (

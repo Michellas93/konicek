@@ -1,46 +1,32 @@
 # Koníček 🐴
 
-Tinder pro koně. Uživatelka swipuje koně doleva (ne) a doprava (ano). Když dá ♥ koni s `likesYou: true`, je to shoda.
-Zadání: `podklady/brief.md`, skica obrazovek: `podklady/skica.png`. Jen frontend, žádný backend ani přihlašování.
+Tinder pro koně: ← ne, → ano, ♥ koni s `likesYou: true` je shoda. Jen frontend, bez backendu.
+Zadání `podklady/brief.md`, skica `podklady/skica.png`, data `podklady/kone.json` + obrázky `podklady/kone/*.svg`.
 
 ## Příkazy
 
-- `npm run dev`: vývojový server (Vite)
-- `npm run build`: typová kontrola + produkční build
-- `npm test`: testy logiky (Vitest), `npm run test:watch` v režimu sledování
-- `npm run lint`: oxlint
-- `npm run format`: Prettier na celý projekt (běží i automaticky přes hook po každé úpravě souboru)
+- `npm run dev` · `npm run build` · `npm test` · `npm run lint`
+- Prettier se spouští sám hookem po každé úpravě souboru (`npm run format` pro celý projekt).
 
 ## Stack
 
-React 19 + TypeScript + Vite, Tailwind CSS v4 (přes `@tailwindcss/vite`, bez `tailwind.config`), `motion` na animace a tahání karet, Vitest.
-**Žádné další knihovny bez domluvy** s uživatelkou. Balíčky jen přes npm.
-
-## Data
-
-- `podklady/kone.json`: seznam koní (`id`, `name`, `age`, `breed`, `distanceKm`, `likesYou`, `bio`, `interests`, `photo`).
-- `podklady/kone/*.svg`: obrázky; `photo` je cesta relativní k `podklady/`.
-- `src/data/horses.ts` data načítá a k `photo` doplní `photoUrl` (přes `import.meta.glob`). `horses.test.ts` hlídá jejich správnost.
-- Obsah `podklady/` neformátovat (je v `.prettierignore`). Nové koně přidávat skillem `novy-kun` (`.claude/skills/novy-kun`).
-
-## Vzhled a struktura
-
-- Design tokeny jsou v `src/index.css` v `@theme`: barvy `cream`, `hay`, `sun`, `carrot`, `cherry`, `ink`, `ink-soft`, fonty `font-display` (Fredoka) a `font-body` (Nunito) z Google Fonts, `rounded-card`, `shadow-toy`, `shadow-toy-lg`. Používej je místo vlastních hodnot.
-- Hračkový styl: silné obrysy `border-[3px] border-ink`, tvrdý stín `shadow-toy`, kulaté tvary.
-- Varianta `short:` (výška ≤ 640 px) zmenšuje rozložení na malých telefonech; karta se musí vejít na 320×568.
-- Komponenty v `src/components/`, čisté funkce v `src/lib/` (s testy `*.test.ts` vedle).
+React 19 + TypeScript + Vite, Tailwind CSS v4, `motion` (animace, tahání karet), Vitest. Balíčky přes npm.
 
 ## Pravidla
 
-- Veškeré texty v UI česky, hravě, klidně s koňskými slovními hříčkami. Kód (názvy proměnných, komponent) anglicky.
-- Vzhled: sytě a hravě, výrazná oranžová, červená a žlutá, výrazný font. **Žádný fialový gradient, žádný „AI vzhled“.**
-- Mobile first, na mobilu přes celou šířku, na počítači musí taky vypadat dobře.
-- Přístupnost: vše ovladatelné klávesnicí (šipky ←/→ pro rozhodnutí), popisky pro čtečky, respektovat `prefers-reduced-motion`.
-- Logiku (swipování, shody, ukládání do `localStorage`) držet v čistých funkcích mimo komponenty a pokrýt testy.
-- Tlačítko „Napsat zprávu“ v okně shody otevírá falešný chat: kůň odpovídá náhodnými „Íhaha!“ hláškami.
+- **Žádné nové závislosti bez zeptání.**
+- Funkční komponenty s pojmenovaným exportem (`export function HorseCard`), jedna komponenta na soubor v `src/components/`.
+- Logika bez Reactu do `src/lib/`, k ní test vedle (`*.test.ts`).
+- Texty v UI česky a s humorem (koňské hříčky vítány), kód anglicky.
+- Barvy, fonty a zaoblení jen z design tokenů v `src/index.css` (`@theme`). Výchozí paleta Tailwindu je vypnutá; nový odstín = nový token.
+- Vzhled sytě a hravě (oranžová, červená, žlutá, silné obrysy, tvrdé stíny). Žádný fialový gradient.
+- Mobile first; karta se musí vejít i na 320×568 (varianta `short:` pro nízké obrazovky).
+- Přístupnost: ovládání klávesnicí, popisky pro čtečky, respektovat `prefers-reduced-motion`.
+- Nové koně přidávej skillem `novy-kun`; obsah `podklady/` neformátuj.
+- „Napsat zprávu“ v okně shody otevírá falešný chat (kůň odpovídá „Íhaha!“ hláškami).
 
-## Postup práce
+## Postup
 
-- Stavíme krok po kroku podle workshopu (větve `krok-1` až `krok-6` v README). Po každém kroku zastavit a ukázat výsledek.
-- Po každém hotovém kroku malý commit s českým popisem.
-- Než prohlásíš krok za hotový: `npm run build`, `npm test` a `npm run lint` musí projít.
+- Stavíme krok po kroku podle workshopu (`krok-1` až `krok-6`, viz README); po každém kroku zastav a ukaž výsledek.
+- Než řekneš „hotovo“, musí projít `npm run build` a `npm test`.
+- Commity malé, zprávy česky v rozkazovacím způsobu („Přidej kartu koně“).

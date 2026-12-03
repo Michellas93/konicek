@@ -45,4 +45,4 @@ Jen čisté SVG: žádné obrázky, fonty, skripty ani externí odkazy.
 1. `npm test`: datové testy hlídají unikátní `id`, vyplněné údaje a existenci obrázku `kone/<id>.svg`.
 2. `npm run build`.
 3. V náhledu (`.claude/launch.json`, konfigurace `konicek`) proklikej kartu nového koně na mobilu (375×812) i na malém telefonu (320×568). Bio a štítky se nesmí uříznout a obrázek musí sedět.
-4. Commit s popisem typu `Nový kůň: <Jméno>`.
+4. Commit s popisem typu `Přidej koně <Jméno>`.

@@ -33,7 +33,7 @@ export function HorseCard({ horse }: HorseCardProps) {
           {horse.interests.map((interest) => (
             <li
               key={interest}
-              className="rounded-full border-2 border-ink bg-sun px-3 py-0.5 text-sm font-bold"
+              className="rounded-pill border-2 border-ink bg-sun px-3 py-0.5 text-sm font-bold"
             >
               {interest}
             </li>

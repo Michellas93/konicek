@@ -5,6 +5,12 @@
 
 /* Design tokeny Koníčka: sytě a hravě, jako hračka. Žádný fialový gradient. */
 @theme {
+  /* Výchozí paleta, fonty a zaoblení Tailwindu jsou vypnuté: používej jen tyhle tokeny. */
+  --color-*: initial;
+  --font-*: initial;
+  --radius-*: initial;
+
+  --color-white: #ffffff;
   --color-cream: #fff6e5;
   --color-hay: #ffe7a8;
   --color-sun: #ffc21a;
@@ -17,6 +23,7 @@
   --font-body: 'Nunito', system-ui, sans-serif;
 
   --radius-card: 1.75rem;
+  --radius-pill: 9999px;
   --shadow-toy: 4px 4px 0 0 var(--color-ink);
   --shadow-toy-lg: 6px 6px 0 0 var(--color-ink);
 }
