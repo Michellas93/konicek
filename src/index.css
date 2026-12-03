@@ -5,8 +5,16 @@
 
 /* Široké a nízké okno (počítač, telefon na šířku): karta na šířku, ať je kůň celý. */
 @custom-variant wide (@media (min-width: 32rem) and (min-aspect-ratio: 4/5));
-/* Opak varianty wide: karta na výšku (mobil, tablet na výšku). Tailwind neumí not-wide. */
-@custom-variant tall (@media (width < 32rem), (aspect-ratio < 4/5));
+/* Opak varianty wide: karta na výšku (mobil, tablet na výšku). Tailwind neumí not-wide.
+   Dva samostatné bloky, protože seznam dotazů s čárkou se při spojení s not-short: rozbije. */
+@custom-variant tall {
+  @media (width < 32rem) {
+    @slot;
+  }
+  @media (aspect-ratio < 4/5) {
+    @slot;
+  }
+}
 
 /* Design tokeny Koníčka: sytě a hravě, jako hračka. Žádný fialový gradient. */
 @theme {
